@@ -1,0 +1,30 @@
+# Виртуальное окружение
+venv/
+.venv/
+
+# Секреты
+.env
+
+# Отправленные письма (файловый бэкенд)
+sent_emails/
+
+# Статика и артефакты разработки
+static/
+static-dev/
+html/
+media/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# База данных
+db.sqlite3
+
+# IDE / ОС
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ category.title }}{% endblock %}
+
+{% block content %}
+  <h1>Категория: {{ category.title }}</h1>
+  <p>{{ category.description }}</p>
+  {% for post in page_obj %}
+    {% include 'includes/post_card.html' %}
+  {% empty %}
+    <p>В этой категории пока нет публикаций.</p>
+  {% endfor %}
+  {% include 'includes/pagination.html' %}
+{% endblock %}

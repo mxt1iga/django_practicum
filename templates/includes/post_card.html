@@ -1,0 +1,25 @@
+<article class="post-card">
+  {% if post.image %}
+    <a href="{% url 'blog:post_detail' post.pk %}">
+      <img class="post-image" src="{{ post.image.url }}" alt="{{ post.title }}">
+    </a>
+  {% endif %}
+  <div class="post-card-body">
+    <span class="post-category">
+      {% if post.category %}
+        <a href="{% url 'blog:category_posts' post.category.slug %}">{{ post.category.title }}</a>
+      {% else %}
+        Без категории
+      {% endif %}
+    </span>
+    <h2 class="post-title">
+      <a href="{% url 'blog:post_detail' post.pk %}">{{ post.title }}</a>
+    </h2>
+    <p class="post-meta">
+      {{ post.pub_date|date:"d E Y H:i" }} ·
+      {{ post.author.get_full_name|default:post.author.username }}
+    </p>
+    <p class="post-text">{{ post.text|truncatewords:40 }}</p>
+    <p class="post-comments">Комментариев: {{ post.comment_count }}</p>
+  </div>
+</article>

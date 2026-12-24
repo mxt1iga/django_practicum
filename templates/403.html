@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block title %}Доступ запрещён{% endblock %}
+
+{% block content %}
+  <h1>403 — доступ запрещён</h1>
+  <p>У вас нет прав для выполнения этого действия.</p>
+  <p><a href="{% url 'blog:index' %}">На главную</a></p>
+{% endblock %}

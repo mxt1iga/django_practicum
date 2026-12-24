@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ profile_user.username }}{% endblock %}
+
+{% block content %}
+  <h1>{{ profile_user.get_full_name|default:profile_user.username }}</h1>
+  <p>@{{ profile_user.username }}</p>
+
+  {% if user == profile_user %}
+    <div class="post-actions">
+      <a class="btn" href="{% url 'edit_profile' profile_user.username %}">Редактировать профиль</a>
+      <a class="btn btn-secondary" href="{% url 'password_change' %}">Изменить пароль</a>
+    </div>
+  {% endif %}
+
+  <h2>Публикации пользователя</h2>
+  {% for post in page_obj %}
+    {% include 'includes/post_card.html' %}
+  {% empty %}
+    <p>У пользователя пока нет публикаций.</p>
+  {% endfor %}
+  {% include 'includes/pagination.html' %}
+{% endblock %}

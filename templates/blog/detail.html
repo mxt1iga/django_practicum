@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+  <article>
+    <h1>{{ post.title }}</h1>
+    <p>
+      Категория:
+      {% if post.category %}
+        <a href="{% url 'blog:category_posts' post.category.slug %}">{{ post.category.title }}</a>
+      {% else %}
+        Не указана
+      {% endif %}
+    </p>
+    <p>Автор: {{ post.author.get_full_name|default:post.author.username }}</p>
+    <p>Дата публикации: {{ post.pub_date|date:"d E Y H:i" }}</p>
+    <p>
+      Местоположение:
+      {% if post.location %}
+        {{ post.location.name }}
+      {% else %}
+        Планета Земля
+      {% endif %}
+    </p>
+    {% if post.image %}
+      <img class="post-detail-image" src="{{ post.image.url }}" alt="{{ post.title }}">
+    {% endif %}
+    <div>{{ post.text|linebreaks }}</div>
+  </article>
+
+  {% if post.author == user %}
+    <div class="post-actions">
+      <a class="btn" href="{% url 'blog:edit_post' post.pk %}">Редактировать</a>
+      <a class="btn btn-danger" href="{% url 'blog:delete_post' post.pk %}">Удалить</a>
+    </div>
+  {% endif %}
+
+  <section class="comments">
+    <h2>Комментарии ({{ comments|length }})</h2>
+
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'blog:add_comment' post.pk %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Отправить</button>
+      </form>
+    {% else %}
+      <p><a href="{% url 'login' %}">Войдите</a>, чтобы оставить комментарий.</p>
+    {% endif %}
+
+    {% for comment in comments %}
+      <div class="comment">
+        <p class="comment-meta">
+          {{ comment.author.get_full_name|default:comment.author.username }} ·
+          {{ comment.created_at|date:"d E Y H:i" }}
+        </p>
+        <p>{{ comment.text|linebreaks }}</p>
+        {% if comment.author == user %}
+          <a href="{% url 'blog:edit_comment' post.pk comment.pk %}">Редактировать</a>
+          <a href="{% url 'blog:delete_comment' post.pk comment.pk %}">Удалить</a>
+        {% endif %}
+      </div>
+    {% empty %}
+      <p>Комментариев пока нет.</p>
+    {% endfor %}
+  </section>
+{% endblock %}

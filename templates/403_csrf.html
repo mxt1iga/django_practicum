@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block title %}Ошибка CSRF{% endblock %}
+
+{% block content %}
+  <h1>403 — ошибка проверки CSRF</h1>
+  <p>Не удалось проверить токен безопасности. Обновите страницу и попробуйте ещё раз.</p>
+  <p><a href="{% url 'blog:index' %}">На главную</a></p>
+{% endblock %}

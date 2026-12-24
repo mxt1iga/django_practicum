@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block title %}Страница не найдена{% endblock %}
+
+{% block content %}
+  <h1>404 — страница не найдена</h1>
+  <p>Запрошенная страница не существует или была удалена.</p>
+  <p><a href="{% url 'blog:index' %}">На главную</a></p>
+{% endblock %}
